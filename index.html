@@ -438,9 +438,18 @@ pill.innerHTML = D.state === "live" ? '<span class="dot"></span>LIVE' : D.state 
 pill.style.background = D.state === "live" ? "var(--bad)" : D.state === "klar" ? "var(--good)" : "var(--muted)";
 $("updated").textContent = "uppdaterad " + hhmm(D.updated);
 
-const v0 = D.series.length ? D.series[0][1] : D.total, d = D.total - v0, vsStake = D.total - D.stake;
+// jämför med värdet vid spelstopp: första punkten i kurvan efter spelstopp, eller (om kurvan började
+// för sent) det värde historiken har för omgången (data/spelstopp.csv); före spelstopp: kurvans början
+const tClose = D.close ? new Date(D.close).getTime() : NaN;
+const hClose = ((D.history || {}).draws || []).find(x => x.product === D.product && String(x.draw) === String(D.draw));
+const pClose = D.series.find(p => new Date(p[0]).getTime() >= tClose);
+const afterClose = Date.now() >= tClose;
+const v0 = !afterClose ? (D.series.length ? D.series[0][1] : D.total)
+  : (D.series.length && new Date(D.series[0][0]).getTime() <= tClose + 120000 && pClose) ? pClose[1]
+  : (hClose && hClose.expected != null) ? hClose.expected : (D.series.length ? D.series[0][1] : D.total);
+const d = D.total - v0, vsStake = D.total - D.stake;
 $("v-now").textContent = krInt(D.total);
-$("v-delta").innerHTML = `<span class="chip ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${krInt(Math.abs(d))} sedan start</span>
+$("v-delta").innerHTML = `<span class="chip ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${krInt(Math.abs(d))} sedan ${afterClose ? "spelstopp" : "start"}</span>
   <span class="chip ${vsStake >= 0 ? "up" : "down"}">${vsStake >= 0 ? "+" : "−"}${Math.round(Math.abs(vsStake / D.stake) * 100)} % mot insats</span>`;
 $("v-stats").innerHTML = `<div><b>${krInt(D.total / D.shares)}</b>per andel (1/${D.shares})</div><div><b>${krInt(D.stake)}</b>insats</div><div><b>${krInt(D.stake / D.shares)}</b>insats per andel</div>`;
 
