@@ -720,7 +720,7 @@ function renderHistory() {
     $("h-saldo").textContent = krInt(per ? shareOf(last) : last.saldo);
     const prev = S.length > 1 ? S[S.length - 2] : null;
     const ch = prev ? (per ? shareOf(last) - shareOf(prev) : last.saldo - prev.saldo) : null;
-    $("h-saldo-sub").innerHTML = `${per ? `totalt ${krInt(last.saldo)}` : `${krInt(shareOf(last))} per andel (${D.shares} andelar)`} · efter omgång ${last.omgang} (${last.datum})`
+    $("h-saldo-sub").innerHTML = `${per ? `totalt ${krInt(last.saldo)}` : `${krInt(shareOf(last))} per andel (${D.shares} andelar)`} · efter omgång ${last.omgang} (${last.datum})${last.beraknad ? ", beräknat: förra saldot − insats + vinst" : ""}`
       + (ch !== null ? ` · <span class="${ch >= 0 ? "delta up" : "delta down"}">${ch >= 0 ? "+" : "−"}${krInt(Math.abs(ch))} sedan förra</span>` : "");
   } else { $("h-saldo").textContent = "–"; $("h-saldo-sub").textContent = "Inget saldo inlagt än (data/saldo.csv)."; }
   (function saldoChart() {
