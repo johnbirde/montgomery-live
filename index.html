@@ -4,56 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Montgomery Syndikatet live</title>
-<script>try { const t = localStorage.getItem("kupong-tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Frostat glas över en mjuk färgbakgrund. Sammanfattning överst, kurva, sedan matcher och rader. */
 :root {
-  --bg: #eef1f7;
-  --glass: rgba(255, 255, 255, 0.58);
-  --glass-strong: rgba(255, 255, 255, 0.78);
-  --stroke: rgba(255, 255, 255, 0.75);
-  --hair: rgba(60, 60, 67, 0.12);
-  --ink: #1d1d1f;
-  --muted: #6e6e73;
-  --accent: #007aff;
-  --good: #34c759;
-  --bad: #ff3b30;
-  --open: rgba(118, 118, 128, 0.12);
-  --blob1: #9ec5ff; --blob2: #ffc6e0; --blob3: #b8f0dc;
-  --shadow: 0 10px 40px rgba(31, 38, 64, 0.10), 0 1px 2px rgba(31, 38, 64, 0.06);
-  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  /* Stilren dashboard, bara ljust läge: neutral grå botten, vita kort, en accent (indigo) */
+  --bg: #f5f6f8;
+  --glass: #fff;
+  --glass-strong: #fff;
+  --stroke: #e3e6eb;
+  --hair: #edf0f3;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #4338ca;
+  --good: #16a34a;
+  --bad: #dc2626;
+  --open: #f1f3f6;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #07090f; --glass: rgba(38, 40, 52, 0.55); --glass-strong: rgba(48, 50, 64, 0.72);
-    --stroke: rgba(255, 255, 255, 0.10); --hair: rgba(255, 255, 255, 0.10);
-    --ink: #f5f5f7; --muted: #98989f; --accent: #0a84ff; --good: #30d158; --bad: #ff453a;
-    --open: rgba(118, 118, 128, 0.24); --blob1: #1a3d8f; --blob2: #6b1f52; --blob3: #0f5a4a;
-    --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #07090f; --glass: rgba(38, 40, 52, 0.55); --glass-strong: rgba(48, 50, 64, 0.72);
-  --stroke: rgba(255, 255, 255, 0.10); --hair: rgba(255, 255, 255, 0.10);
-  --ink: #f5f5f7; --muted: #98989f; --accent: #0a84ff; --good: #30d158; --bad: #ff453a;
-  --open: rgba(118, 118, 128, 0.24); --blob1: #1a3d8f; --blob2: #6b1f52; --blob3: #0f5a4a;
-  --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--body); -webkit-font-smoothing: antialiased; position: relative; }
-body::before {
-  content: ""; position: fixed; inset: -10%; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(38% 42% at 12% 8%, var(--blob1), transparent 70%),
-    radial-gradient(34% 38% at 92% 18%, var(--blob2), transparent 70%),
-    radial-gradient(40% 44% at 70% 92%, var(--blob3), transparent 70%);
-  filter: blur(30px); opacity: .9;
-}
+/* (inga färgfläckar i bakgrunden) */
 .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 20px; }
 h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; }
 h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
@@ -274,6 +250,44 @@ body { overflow-x: hidden; }
 .hd .st .pos { color: var(--good); font-weight: 700; } .hd .st .neg { color: var(--bad); font-weight: 700; }
 .hd svg { width: 100%; height: 48px; display: block; }
 @media (max-width: 640px) { .hd { grid-template-columns: 1fr; } .hist-hero .big { font-size: 40px; } }
+/* Layout v2: korten fyller bredden, matchrutan färgas efter våra rader, list som följer med */
+.pays { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.md.live { background: var(--open); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--muted); }
+.md.live.good { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); box-shadow: inset 0 0 0 1.5px var(--good); }
+.md.live.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); box-shadow: inset 0 0 0 1.5px var(--bad); }
+.md.done { background: var(--muted); color: var(--bg); }
+.md.done.good { background: var(--good); color: #fff; }
+.md.done.bad { background: var(--bad); color: #fff; }
+.mlegend { font-size: 12px; color: var(--muted); }
+.mlegend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin: 0 4px 0 8px; vertical-align: -1px; }
+.mlegend i:first-child { margin-left: 0; }
+.stickybar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; gap: 14px; align-items: baseline;
+  padding: 9px 14px calc(9px); padding-top: calc(9px + env(safe-area-inset-top)); font-size: 14px;
+  background: var(--glass-strong); border-bottom: 1px solid var(--stroke); box-shadow: var(--shadow);
+  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transform: translateY(-110%); transition: transform .2s ease; pointer-events: none; }
+.stickybar.show { transform: none; pointer-events: auto; }
+.stickybar b { font-family: var(--display); font-size: 18px; color: var(--accent); letter-spacing: -0.01em; }
+.stickybar .up { color: var(--good); font-weight: 650; } .stickybar .down { color: var(--bad); font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { .stickybar { transition: none; } }
+.hero .stats { grid-template-columns: repeat(3, auto); }
+/* Tema: stilren dashboard */
+body { font-feature-settings: "tnum" 1, "cv11" 1; }
+.card, .stickybar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.card { border-radius: 12px; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 17px; font-weight: 600; }
+.eyebrow { color: var(--muted); letter-spacing: .08em; font-weight: 600; }
+.hero .big { color: var(--ink); font-weight: 700; font-size: 56px; letter-spacing: -0.03em; }
+.tile .big { font-weight: 650; }
+.chip { border-radius: 6px; font-weight: 600; }
+.pill { box-shadow: none; }
+.tabs, .seg { border-radius: 10px; background: #e9ecf1; }
+.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.pay { border-radius: 10px; background: #f8fafc; border: 1px solid var(--hair); }
+.md { border-radius: 6px; }
+.legend.top { margin: 0 0 10px; }
+@media (max-width: 640px) { .hero .big { font-size: 46px; } }
 </style>
 </head>
 <body>
@@ -288,11 +302,6 @@ body { overflow-x: hidden; }
     <div class="hdr-right">
       <span class="pill live" id="livepill"></span>
       <span class="muted num" id="updated"></span>
-      <div class="seg" role="group" aria-label="Utseende">
-        <button type="button" id="th-auto">Auto</button>
-        <button type="button" id="th-light">Ljust</button>
-        <button type="button" id="th-dark">Mörkt</button>
-      </div>
     </div>
   </header>
 
@@ -303,14 +312,11 @@ body { overflow-x: hidden; }
 
   <div id="tab-live" class="tabpane">
 
-  <section class="card payouts" id="payouts-card">
-    <div class="cap"><h2>Utdelning just nu</h2><span class="muted" id="payouts-note" style="font-size:13px"></span></div>
-    <div class="pays" id="payouts"></div>
-  </section>
+  <div class="stickybar num" id="stickybar" aria-hidden="true"></div>
 
-  <section class="summary">
+  <section class="summary" id="summary">
     <div class="card hero">
-      <div class="tile"><div class="label">Kupongens värde nu</div></div>
+      <div class="tile"><div class="label" id="v-label">Förväntad vinst nu</div></div>
       <div class="big num" id="v-now"></div>
       <div class="row" id="v-delta"></div>
       <div class="stats num" id="v-stats"></div>
@@ -333,6 +339,11 @@ body { overflow-x: hidden; }
       <div class="mdots" id="v-mdots"></div>
       <div class="sub" id="v-matches-sub"></div>
     </div>
+  </section>
+
+  <section class="card payouts" id="payouts-card">
+    <div class="cap"><h2>Utdelning just nu</h2><span class="muted" id="payouts-note" style="font-size:13px"></span></div>
+    <div class="pays" id="payouts"></div>
   </section>
 
   <section class="card" id="events-card">
@@ -369,15 +380,15 @@ body { overflow-x: hidden; }
     <section class="card">
       <h2>Våra rader</h2>
       <div class="muted" style="font-size:13px;margin:2px 0 8px" id="rows-note"></div>
-      <div class="table-wrap"><table id="rows"></table></div>
-      <button type="button" class="more" id="more"></button>
-      <div class="legend">
+      <div class="legend top">
         <span class="signs"><span class="ok done">1</span>rätt, klar</span>
         <span class="signs"><span class="ok">1</span>rätt just nu</span>
         <span class="signs"><span class="no">1</span>fel just nu</span>
         <span class="signs"><span class="no done">1</span>fel, klar</span>
         <span class="signs"><span>1</span>ej startad</span>
       </div>
+      <div class="table-wrap"><table id="rows"></table></div>
+      <button type="button" class="more" id="more"></button>
     </section>
   </div>
 
@@ -414,14 +425,6 @@ const pct = p => p >= 0.9995 ? "100 %" : p <= 0 ? "0 %" : p < 0.1 ? (p * 100).to
 const hhmm = t => new Date(t).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" });
 const $ = id => document.getElementById(id);
 
-// tema
-function setTheme(t) {
-  if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
-  store.set("kupong-tema", t);
-  for (const [id, v] of [["th-auto", "auto"], ["th-light", "light"], ["th-dark", "dark"]]) $(id).setAttribute("aria-pressed", String(v === t));
-}
-setTheme(store.get("kupong-tema") || "auto");
-$("th-auto").onclick = () => setTheme("auto"); $("th-light").onclick = () => setTheme("light"); $("th-dark").onclick = () => setTheme("dark");
 
 // sammanfattning
 const topLv = D.levels[0];
@@ -430,7 +433,8 @@ $("group").textContent = D.group || "";
 $("subtitle").textContent = `${D.rows.length} rader, ${D.shares} andelar. Spelstopp ${D.close ? hhmm(D.close) : "?"}.`;
 if (D.saldo) {
   const sEl = $("saldo");
-  sEl.textContent = `Syndikatets saldo före omgången: ${krInt(D.saldo.saldo)} (${krInt(D.saldo.saldo / D.shares)} per andel)`;
+  const efter = D.saldo.saldo - D.stake;
+  sEl.textContent = `Syndikatets saldo: ${krInt(D.saldo.saldo)} före omgången · ${krInt(efter)} efter insatsen (${krInt(efter / D.shares)} per andel)`;
   sEl.hidden = false;
 }
 const pill = $("livepill");
@@ -448,10 +452,21 @@ const v0 = !afterClose ? (D.series.length ? D.series[0][1] : D.total)
   : (D.series.length && new Date(D.series[0][0]).getTime() <= tClose + 120000 && pClose) ? pClose[1]
   : (hClose && hClose.expected != null) ? hClose.expected : (D.series.length ? D.series[0][1] : D.total);
 const d = D.total - v0, vsStake = D.total - D.stake;
+const refName = afterClose ? "spelstopp" : "start";
+const allDoneV = D.matches.length && D.matches.every(m => m.finished);
+if (allDoneV) $("v-label").textContent = "Kupongens vinst";
 $("v-now").textContent = krInt(D.total);
-$("v-delta").innerHTML = `<span class="chip ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${krInt(Math.abs(d))} sedan ${afterClose ? "spelstopp" : "start"}</span>
+$("v-delta").innerHTML = `<span class="chip ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${krInt(Math.abs(d))} sedan ${refName}</span>
   <span class="chip ${vsStake >= 0 ? "up" : "down"}">${vsStake >= 0 ? "+" : "−"}${Math.round(Math.abs(vsStake / D.stake) * 100)} % mot insats</span>`;
-$("v-stats").innerHTML = `<div><b>${krInt(D.total / D.shares)}</b>per andel (1/${D.shares})</div><div><b>${krInt(D.stake)}</b>insats</div><div><b>${krInt(D.stake / D.shares)}</b>insats per andel</div>`;
+$("v-stats").innerHTML = `<div><b>${krInt(D.total / D.shares)}</b>per andel (1/${D.shares})</div><div><b>${krInt(v0)}</b>vid ${refName}</div><div><b>${krInt(D.stake)}</b>insats (${krInt(D.stake / D.shares)}/andel)</div>`;
+// list som följer med när värdet scrollats ur bild
+(function stickybar() {
+  const bar = $("stickybar"), hero = document.querySelector("#summary .hero");
+  const nDone = D.matches.filter(m => m.finished).length;
+  bar.innerHTML = `<b>${krInt(D.total)}</b><span class="${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${krInt(Math.abs(d))}</span><span class="muted">${nDone}/${D.matches.length} klara · ${hhmm(D.updated)}</span>`;
+  const upd = () => { const live = !$("tab-live").hidden; bar.classList.toggle("show", live && hero.getBoundingClientRect().bottom < 0); };
+  window.onscroll = upd; upd();
+})();
 
 const pTop = D.rows.reduce((a, r) => a + r.P[0], 0);
 $("v-top-label").textContent = `Chans till ${topLv} rätt`;
@@ -472,9 +487,15 @@ if (!D.matches.some(m => m.started)) {  // före avspark: visa den mest värdefu
 }
 const N = D.matches.length, done = D.matches.filter(m => m.finished).length, on = D.matches.filter(m => m.started && !m.finished).length;
 $("v-matches").textContent = `${done}/${N} klara`;
-$("v-mdots").innerHTML = D.matches.map(m => {
+// grönt/rött: om minst hälften av våra rader har rätt tecken med ställningen nu
+$("v-mdots").innerHTML = D.matches.map((m, i) => {
   const st = m.finished ? "done" : m.started ? "live" : "pre";
-  return `<span class="md ${st}" title="${m.nr}. ${m.home} – ${m.away} ${m.score.replace("-", "–")}">${m.nr}</span>`; }).join("");
+  const share = m.started && m.current !== null ? D.rows.filter(r => r.signs[i] === m.current).length / D.rows.length : null;
+  const tone = share === null ? "" : share >= 0.5 ? " good" : " bad";
+  const tip = share === null ? "" : ` · ${Math.round(share * 100)} % av våra rader rätt`;
+  return `<span class="md ${st}${tone}" title="${m.nr}. ${m.home} – ${m.away} ${m.score.replace("-", "–")}${tip}">${m.nr}</span>`; }).join("");
+if (D.matches.some(m => m.started)) $("v-mdots").insertAdjacentHTML("afterend",
+  '<div class="mlegend"><i style="background:var(--good)"></i>flest av våra rätt<i style="background:var(--bad)"></i>flest fel</div>');
 $("v-best-row").innerHTML = best.signs.map((s, i) => { const m = D.matches[i]; let c = "";
   if (m && m.started && m.current !== null) c = (m.current === s ? "ok" : "no") + (m.finished ? " done" : "");
   return `<span class="${c}">${SIGNS[s]}</span>`; }).join("");
@@ -498,7 +519,7 @@ $("v-matches-sub").textContent = on ? `${on} pågår` : (done === N ? "alla klar
   $("payouts").innerHTML = P.map(x => {
     const mine = D.rows.filter(r => r.now === x.level).length; ours += mine * (x.kr || 0);
     return `<div class="pay ${mine ? "hit" : ""}"><span class="lv">${x.level} rätt</span><b class="num">${krInt(x.kr || 0)}</b>
-      <span class="pw num">${x.n === "" ? "" : `${Number(x.n).toLocaleString("sv-SE")} vinnare · `}<strong>${mine}</strong> av våra rader</span></div>`; }).join("");
+      <span class="pw num">${x.n === "" ? "" : `${Number(x.n).toLocaleString("sv-SE")} vinnare`}${mine ? `${x.n === "" ? "" : " · "}<strong>${mine}</strong> av våra rader` : ""}</span></div>`; }).join("");
   const done = D.matches.length && D.matches.every(m => m.finished);
   const net = w => { const d = w - D.stake; return `${d >= 0 ? "+" : "−"}${krInt(Math.abs(d))} (${d >= 0 ? "+" : "−"}${krInt(Math.abs(d) / D.shares)} per andel)`; };
   $("payouts-card").querySelector("h2").textContent = done ? "Utdelning" : "Utdelning just nu";
@@ -712,6 +733,7 @@ chart();
     $("tabbtn-live").setAttribute("aria-selected", String(t === "live")); $("tabbtn-hist").setAttribute("aria-selected", String(t === "hist"));
     store.set("kupong-flik", t);
     if (t === "hist") renderHistory(); else chart();
+    if (window.onscroll) window.onscroll();
   };
   $("tabbtn-live").onclick = () => show("live"); $("tabbtn-hist").onclick = () => show("hist");
   show(store.get("kupong-flik") === "hist" ? "hist" : "live");
