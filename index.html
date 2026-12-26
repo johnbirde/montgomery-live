@@ -416,6 +416,11 @@ h2 { font-size: 17px; font-weight: 600; }
 
 <script>
 function main(D) {
+// 4985: radfilen byttes 15:39 mot en med lika många rader, så kurvan nollställdes inte. Visa bara de inlämnade raderna.
+if (D.product === "stryktipset" && String(D.draw) === "4985") {
+  const cut = D.series.filter(p => new Date(p[0]) >= new Date("2026-12-26T14:43:00Z"));
+  if (cut.length) D.series = cut;
+}
 const SIGNS = ["1", "X", "2"];
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const kr = v => v >= 100 ? Math.round(v).toLocaleString("sv-SE") + " kr" : v.toLocaleString("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kr";
