@@ -433,6 +433,9 @@ const $ = id => document.getElementById(id);
 
 // sammanfattning
 const topLv = D.levels[0];
+// chansen till alla rätt per rad räknas ur matchernas sannolikheter (datan kan vara avrundad till 6 decimaler)
+if (D.matches.length && D.matches.every(m => m.probs && m.probs.length === 3) && D.rows.every(r => Math.abs(r.P[0] * 1e6 - Math.round(r.P[0] * 1e6)) < 1e-6))
+  D.rows.forEach(r => { if (r.signs.length === D.matches.length) r.P[0] = r.signs.reduce((p, s, i) => p * D.matches[i].probs[s], 1); });
 $("title").textContent = D.title;
 $("group").textContent = D.group || "";
 $("subtitle").textContent = `${D.rows.length} rader, ${D.shares} andelar. Spelstopp ${D.close ? hhmm(D.close) : "?"}.`;
@@ -568,12 +571,12 @@ const SHOW = 15;
 let showAll = store.get("kupong-allarader") === "1";
 function renderRows() {
   const list = showAll ? sorted : sorted.slice(0, SHOW);
-  $("rows").innerHTML = `<thead><tr><th>Rad</th><th class="signs">Tippning</th><th>Rätt nu</th>${lv.map(l => `<th>Chans ${l}</th><th>${known ? "utd" : "exp"} ${l}</th>`).join("")}<th>Värde</th></tr></thead><tbody>` +
+  $("rows").innerHTML = `<thead><tr><th>Rad</th><th class="signs">Tippning</th><th>Rätt nu</th><th>Värde</th>${lv.map(l => `<th>Chans ${l}</th><th>${known ? "utd" : "exp"} ${l}</th>`).join("")}</tr></thead><tbody>` +
     list.map(r => `<tr class="${r.max < topLv ? "dead" : ""}"><td class="rid">${r.id}</td><td class="signs">${r.signs.map((s, i) => {
         const m = D.matches[i]; let c = "";
         if (m && m.started && m.current !== null) c = (m.current === s ? "ok" : "no") + (m.finished ? " done" : "");
         return `<span class="${c}">${SIGNS[s]}</span>`; }).join("")}</td>
-      <td class="now" data-l="rätt nu">${r.now}</td>${r.P.map((p, k) => `<td class="pp" data-l="chans ${lv[k]}">${chance(p)}</td><td class="muted pe" data-l="${known ? "utd" : "exp"} ${lv[k]}">${krInt(r.exp[k])}</td>`).join("")}<td class="value" data-l="värde">${kr(r.value)}</td></tr>`).join("") + "</tbody>";
+      <td class="now" data-l="rätt nu">${r.now}</td><td class="value" data-l="värde">${kr(r.value)}</td>${r.P.map((p, k) => `<td class="pp" data-l="chans ${lv[k]}">${chance(p)}</td><td class="muted pe" data-l="${known ? "utd" : "exp"} ${lv[k]}">${krInt(r.exp[k])}</td>`).join("")}</tr>`).join("") + "</tbody>";
   $("more").textContent = showAll ? `Visa bara de ${SHOW} bästa` : `Visa alla ${sorted.length} rader`;
   $("more").hidden = sorted.length <= SHOW;
 }
